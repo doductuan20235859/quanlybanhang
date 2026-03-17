@@ -1,0 +1,57 @@
+<p>product-create works!</p>
+<div class="form-container">
+  <div class="form-header">
+    <button class="back-btn" routerLink="/products">⬅ Quay lại</button>
+    <h2>Thêm Sản Phẩm Mới</h2>
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="card-form">
+    <div class="form-group">
+      <label>Tên sản phẩm (*)</label>
+      <input
+        type="text"
+        formControlName="title"
+        placeholder="Nhập tên sản phẩm..."
+      />
+    </div>
+
+    <div class="form-group row">
+      <div class="col">
+        <label>Giá tiền ($) (*)</label>
+        <input type="number" formControlName="price" placeholder="0.00" />
+      </div>
+      <div class="col">
+        <label>Danh mục (*)</label>
+        <select formControlName="category">
+          <option value="" disabled>-- Chọn danh mục --</option>
+          <option value="electronics">Đồ điện tử</option>
+          <option value="jewelery">Trang sức</option>
+          <option value="men's clothing">Quần áo nam</option>
+          <option value="women's clothing">Quần áo nữ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Link hình ảnh (*)</label>
+      <input type="text" formControlName="image" placeholder="http://..." />
+    </div>
+
+    <div class="form-group">
+      <label>Mô tả chi tiết (*)</label>
+      <textarea
+        formControlName="description"
+        rows="4"
+        placeholder="Nhập mô tả..."
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      class="submit-btn"
+      [disabled]="productForm.invalid || isSubmitting"
+    >
+      {{ isSubmitting ? "⏳ Đang lưu..." : "💾 Lưu Sản Phẩm" }}
+    </button>
+  </form>
+</div>

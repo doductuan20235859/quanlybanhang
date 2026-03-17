@@ -1,0 +1,117 @@
+/* Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.add-btn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Hiệu ứng tải */
+.loading {
+  text-align: center;
+  font-size: 18px;
+  color: #64748b;
+  margin-top: 50px;
+}
+
+/* Lưới CSS Grid tự động co giãn cực kỳ quyền lực */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* Thẻ sản phẩm */
+.product-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Khu vực ảnh */
+.image-container {
+  height: 200px;
+  padding: 20px;
+  background: #ffffff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #f1f5f9;
+}
+.image-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.category-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #1e293b;
+  color: white;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+/* Khu vực thông tin */
+.product-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.title {
+  font-size: 16px;
+  margin: 0 0 8px 0;
+  color: #334155;
+  line-height: 1.4;
+}
+.rating {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+/* Dòng chứa giá và nút bấm trôi xuống đáy */
+.price-row {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ef4444; /* Màu đỏ nổi bật */
+}
+.action-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.action-btn:hover {
+  background: #e2e8f0;
+}

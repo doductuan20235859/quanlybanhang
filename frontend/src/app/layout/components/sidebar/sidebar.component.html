@@ -1,0 +1,25 @@
+<div class="sidebar-container">
+  <div class="logo-section">
+    <h2>🚀 Tuan's Admin</h2>
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/products" routerLinkActive="active" class="nav-item">
+      <span class="icon">📦</span> Sản phẩm
+    </a>
+
+    <a routerLink="/carts" routerLinkActive="active" class="nav-item">
+      <span class="icon">🛒</span> Giỏ hàng
+    </a>
+
+    <a routerLink="/users" routerLinkActive="active" class="nav-item">
+      <span class="icon">👥</span> Người dùng
+    </a>
+  </nav>
+
+  <div class="logout-section">
+    <button (click)="logout()" class="logout-btn">
+      <span class="icon">🚪</span> Đăng xuất
+    </button>
+  </div>
+</div>

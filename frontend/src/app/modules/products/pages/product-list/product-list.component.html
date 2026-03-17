@@ -1,0 +1,35 @@
+<div class="page-header">
+  <h2>📦 Quản lý Sản phẩm</h2>
+  <button class="add-btn" routerLink="/products/create">
+    + Thêm sản phẩm mới
+  </button>
+</div>
+
+<div *ngIf="isLoading" class="loading">⏳ Đang tải dữ liệu sản phẩm...</div>
+
+<div class="product-grid" *ngIf="!isLoading">
+  <div class="product-card" *ngFor="let item of products">
+    <div class="image-container">
+      <span class="category-badge">{{ item.category }}</span>
+      <img [src]="item.image" [alt]="item.title" />
+    </div>
+
+    <div class="product-info">
+      <h3 class="title" [title]="item.title">
+        {{ item.title | slice: 0 : 40
+        }}{{ item.title.length > 40 ? "..." : "" }}
+      </h3>
+
+      <div class="rating">
+        ⭐ {{ item.rating.rate }} ({{ item.rating.count }} lượt đánh giá)
+      </div>
+
+      <div class="price-row">
+        <span class="price">{{ item.price | currency: "USD" }}</span>
+        <button class="action-btn" routerLink="/products/{{ item.id }}/edit">
+          Sửa
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
