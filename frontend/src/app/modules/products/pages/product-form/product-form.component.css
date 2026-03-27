@@ -1,0 +1,14 @@
+.form-container {
+  padding-top: 15px; /* Đẩy nội dung form cách xa tiêu đề một chút */
+  min-width: 450px; /* Đảm bảo form đủ rộng trên màn hình máy tính */
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Khoảng cách đều nhau giữa các ô nhập liệu */
+}
+
+.full-width {
+  width: 100%; /* Ép các ô input giãn hết chiều ngang của hộp thoại */
+}

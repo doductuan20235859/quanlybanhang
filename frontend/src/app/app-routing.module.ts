@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 
 // 1. Phải import cái Khung giao diện mà bạn đã tạo
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
+import { AuthGuard } from './core/guards/auth.guard';
 
 const routes: Routes = [
   // --- KHU VỰC 1: CHƯA ĐĂNG NHẬP ---
@@ -15,7 +16,8 @@ const routes: Routes = [
   // --- KHU VỰC 2: ĐÃ ĐĂNG NHẬP (Dùng Layout Vỏ bọc) ---
   {
     path: '',
-    component: MainLayoutComponent, // Gọi Khung Sidebar + Trụ cột <router-outlet>
+    component: MainLayoutComponent, // Gọi Khung Sidebar + Trụ cột <router-outlet>,
+    canActivate: [AuthGuard], // 2. ĐẶT VỆ SĨ Ở ĐÂY!
     children: [
       {
         path: 'products',

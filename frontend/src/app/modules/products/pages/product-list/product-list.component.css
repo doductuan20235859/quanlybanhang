@@ -1,117 +1,113 @@
-/* Header */
-.page-header {
+/* --- Bố cục tổng thể trang --- */
+.product-page-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Khu vực Tiêu đề & Nút Thêm --- */
+.header-actions {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
 }
-.add-btn {
-  background-color: #3b82f6;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  cursor: pointer;
+
+.page-title {
+  margin: 0;
+  font-size: 28px;
   font-weight: bold;
+  color: #333;
 }
 
-/* Hiệu ứng tải */
-.loading {
-  text-align: center;
-  font-size: 18px;
-  color: #64748b;
-  margin-top: 50px;
-}
-
-/* Lưới CSS Grid tự động co giãn cực kỳ quyền lực */
+/* --- Lưới Sản Phẩm (CSS Grid) --- */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  /* Tự động chia cột: Mỗi cột rộng tối thiểu 300px, nếu màn hình rộng hơn sẽ tự dãn ra */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 24px;
 }
 
-/* Thẻ sản phẩm */
+/* --- Thẻ Sản Phẩm (Card) --- */
 .product-card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s;
   display: flex;
   flex-direction: column;
-}
-.product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  height: 100%; /* Giúp các thẻ có chiều cao bằng nhau */
 }
 
-/* Khu vực ảnh */
-.image-container {
-  height: 200px;
-  padding: 20px;
-  background: #ffffff;
-  position: relative;
+/* Hiệu ứng bay lên nhẹ khi di chuột vào (Hover) */
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* --- Avatar Logo (Chữ cái đầu của danh mục) --- */
+.category-badge {
+  background-color: #3f51b5; /* Màu xanh Primary chuẩn Material */
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid #f1f5f9;
-}
-.image-container img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-.category-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #1e293b;
-  color: white;
-  padding: 4px 10px;
-  font-size: 12px;
-  border-radius: 20px;
-  text-transform: capitalize;
+  font-size: 18px;
+  font-weight: bold;
 }
 
-/* Khu vực thông tin */
-.product-info {
-  padding: 16px;
+/* --- Nội dung thẻ --- */
+.product-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.product-description {
+  flex-grow: 1; /* Đẩy phần nút bấm dạt xuống tận cùng đáy thẻ */
+  margin-top: 12px;
+  color: #555;
+  line-height: 1.5;
+
+  /* Giới hạn text dài: Nếu quá 3 dòng sẽ tự biến thành dấu "..." */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- Nút bấm ở đáy thẻ --- */
+.card-actions {
+  display: flex;
+  justify-content: space-between; /* Đẩy 2 nút ra 2 góc */
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+/* --- Trạng thái Đang tải & Kho trống --- */
+.loading-container,
+.empty-state {
   display: flex;
   flex-direction: column;
-  flex: 1;
-}
-.title {
-  font-size: 16px;
-  margin: 0 0 8px 0;
-  color: #334155;
-  line-height: 1.4;
-}
-.rating {
-  font-size: 13px;
-  color: #64748b;
-  margin-bottom: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  color: #666;
 }
 
-/* Dòng chứa giá và nút bấm trôi xuống đáy */
-.price-row {
-  margin-top: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.loading-container p,
+.empty-state p {
+  margin-top: 16px;
+  font-size: 16px;
 }
-.price {
-  font-size: 20px;
-  font-weight: bold;
-  color: #ef4444; /* Màu đỏ nổi bật */
-}
-.action-btn {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  padding: 6px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.action-btn:hover {
-  background: #e2e8f0;
+
+.empty-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #ccc;
 }

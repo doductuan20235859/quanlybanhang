@@ -1,0 +1,62 @@
+/* Căn lề cho cột Thao tác */
+.text-right {
+  text-align: right;
+  padding-right: 16px !important;
+}
+
+/* Khu vực thêm mới */
+.add-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed #ccc;
+}
+
+.inline-form {
+  background-color: #f5f5f5;
+  padding: 16px 16px 0 16px;
+  border-radius: 8px;
+}
+
+/* Ép các ô input nằm trên 1 hàng ngang */
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.form-field-small {
+  flex: 2; /* Rộng vừa */
+}
+
+.form-field-qty {
+  flex: 1; /* Rộng hẹp hơn chút */
+}
+
+.form-actions-inline {
+  display: flex;
+  margin-top: 8px; /* Đẩy 2 nút tròn xuống giữa */
+}
+.dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.warning-text {
+  color: #e65100; /* Màu cam cảnh báo */
+  font-size: 13px;
+  font-style: italic;
+  margin-right: auto; /* Đẩy dòng text sang tít bên trái, để 2 nút bấm nằm bên phải */
+}
+/* Màu cho Snackbar thành công */
+.success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+/* Màu cho Snackbar báo lỗi */
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}

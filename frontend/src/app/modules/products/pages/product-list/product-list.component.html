@@ -1,35 +1,47 @@
-<div class="page-header">
-  <h2>📦 Quản lý Sản phẩm</h2>
-  <button class="add-btn" routerLink="/products/create">
-    + Thêm sản phẩm mới
-  </button>
-</div>
+<div class="product-page-container">
+  <div class="header-actions">
+    <h1 class="page-title">Quản lý Kho Hàng</h1>
+    <button mat-raised-button color="primary" (click)="openAddProductDialog()">
+      + Thêm Sản Phẩm Mới
+    </button>
+  </div>
 
-<div *ngIf="isLoading" class="loading">⏳ Đang tải dữ liệu sản phẩm...</div>
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Đang tải dữ liệu sản phẩm...</p>
+  </div>
 
-<div class="product-grid" *ngIf="!isLoading">
-  <div class="product-card" *ngFor="let item of products">
-    <div class="image-container">
-      <span class="category-badge">{{ item.category }}</span>
-      <img [src]="item.image" [alt]="item.title" />
-    </div>
+  <div *ngIf="!isLoading" class="product-grid">
+    <mat-card *ngFor="let product of products" class="product-card">
+      <mat-card-header>
+        <div mat-card-avatar class="category-badge">
+          {{ product.categoryName | slice: 0 : 1 }}
+        </div>
+        <mat-card-title class="product-name">{{ product.name }}</mat-card-title>
+        <mat-card-subtitle>{{ product.categoryName }}</mat-card-subtitle>
+      </mat-card-header>
 
-    <div class="product-info">
-      <h3 class="title" [title]="item.title">
-        {{ item.title | slice: 0 : 40
-        }}{{ item.title.length > 40 ? "..." : "" }}
-      </h3>
+      <mat-card-content class="product-description">
+        <p>{{ product.description }}</p>
+      </mat-card-content>
 
-      <div class="rating">
-        ⭐ {{ item.rating.rate }} ({{ item.rating.count }} lượt đánh giá)
-      </div>
-
-      <div class="price-row">
-        <span class="price">{{ item.price | currency: "USD" }}</span>
-        <button class="action-btn" routerLink="/products/{{ item.id }}/edit">
-          Sửa
+      <mat-card-actions align="end" class="card-actions">
+        <button
+          mat-stroked-button
+          color="accent"
+          (click)="viewDetails(product)"
+        >
+          📊 Xem Thống Kê Size/Màu
         </button>
-      </div>
-    </div>
+        <button mat-icon-button color="warn">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!isLoading && products.length === 0" class="empty-state">
+    <mat-icon class="empty-icon">inventory_2</mat-icon>
+    <p>Chưa có sản phẩm nào trong kho.</p>
   </div>
 </div>

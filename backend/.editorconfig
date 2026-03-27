@@ -1,0 +1,16 @@
+# Báo cho VS Code biết đây là file cấu hình gốc, không cần tìm ở thư mục cha nữa
+root = true
+
+# Áp dụng luật cho tất cả các file code C#
+[*.cs]
+# Dùng dấu cách (space) để thụt lề thay vì Tab
+indent_style = space
+# Thụt lề đúng 4 ô
+indent_size = 4
+
+# LUẬT DÀNH RIÊNG CHO C#:
+# Bắt buộc dấu ngoặc nhọn { phải xuống dòng (Chuẩn Microsoft)
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_catch = true
+csharp_new_line_before_else = true
+csharp_new_line_before_finally = true

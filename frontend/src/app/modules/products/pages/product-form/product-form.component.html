@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>Thêm Sản Phẩm Mới</h2>
+
+<mat-dialog-content class="form-container">
+  <form [formGroup]="productForm" class="product-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tên sản phẩm</mat-label>
+      <input
+        matInput
+        formControlName="name"
+        placeholder="VD: Áo thun nam dạo phố..."
+      />
+      <mat-error *ngIf="productForm.get('name')?.hasError('required')">
+        Tên sản phẩm không được để trống!
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Loại sản phẩm</mat-label>
+      <mat-select formControlName="categoryId">
+        <mat-option *ngFor="let cat of categories" [value]="cat.id">
+          {{ cat.name }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="productForm.get('categoryId')?.hasError('required')">
+        Vui lòng chọn loại sản phẩm!
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Mô tả chi tiết</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        rows="4"
+        placeholder="Nhập chất liệu, kiểu dáng..."
+      ></textarea>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Hủy</button>
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="productForm.invalid"
+    (click)="onSave()"
+  >
+    💾 Lưu Sản Phẩm
+  </button>
+</mat-dialog-actions>
